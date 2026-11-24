@@ -10,7 +10,7 @@ const SOCIAL_ICONS = { facebook: FacebookIcon, instagram: InstagramIcon, youtube
 const ContactItem = ({ icon, value }: { icon: string; value: string }) => (
   <div className="group flex items-center gap-3 text-left">
     <span className="grid size-[50px] shrink-0 place-items-center rounded-full bg-[#f5820d] text-white transition duration-300 group-hover:-translate-y-1 group-hover:-rotate-6 group-hover:scale-110 sm:size-[54px]">
-      <NamedIcon name={icon} size={32} />
+      <NamedIcon name={icon} size={24} />
     </span>
     <a
       href={contactHref(icon, value)}
@@ -92,7 +92,7 @@ export function Footer() {
                   return (
                     <PopIn key={label} delay={i * 0.12}>
                       <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-[52px] place-items-center rounded-full border-2 border-white text-white transition duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#f5820d] hover:bg-[#f5820d]">
-                        <Icon size={32} />
+                        <Icon size={24} />
                       </a>
                     </PopIn>
                   );

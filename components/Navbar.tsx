@@ -40,19 +40,29 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const navHrefs = new Set(NAV_LINKS.map((link) => link.href));
+    const toActive = (id: string) => (navHrefs.has(`#${id}`) ? `#${id}` : NAVBAR.homeHref);
+
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          setActive(entry.target.id === "contact" || entry.target.id === "footer" ? NAVBAR.homeHref : `#${entry.target.id}`);
+          if (entry.isIntersecting) setActive(toActive(entry.target.id));
         }),
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-20% 0px -79% 0px" },
     );
-    [...NAV_LINKS.map((link) => link.href.slice(1)), "contact", "footer"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+
+    document.querySelectorAll<HTMLElement>("section[id], footer[id]").forEach((el) => observer.observe(el));
+
+    const onHash = () => {
+      const hash = window.location.hash;
+      if (hash) setActive(navHrefs.has(hash) ? hash : NAVBAR.homeHref);
+    };
+    window.addEventListener("hashchange", onHash);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", onHash);
+    };
   }, []);
 
   useEffect(() => {

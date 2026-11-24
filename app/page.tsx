@@ -98,7 +98,7 @@ export default function Home() {
                   <Photo src={IMG[why.image]} alt={why.imageAlt} sizes="(min-width: 1024px) 42vw, 100vw" className="group-hover:scale-105" />
                 </div>
                 <span className="absolute bottom-3.5 right-3.5 z-20 grid size-[68px] cursor-pointer place-items-center rounded-full bg-white text-[#ff9300] shadow-[0_8px_20px_-6px_rgba(0,0,0,0.28)] transition duration-300 hover:rotate-12 hover:scale-110 hover:bg-[#ff9300] hover:text-white sm:size-[78px]">
-                  <PawIcon size={48} />
+                  <PawIcon size={40} />
                 </span>
               </ImageReveal>
             </div>

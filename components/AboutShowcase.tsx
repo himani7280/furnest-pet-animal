@@ -3,23 +3,12 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { HEADING_FONT, HOME, IMG, VIDEOS } from "@/data/data";
+import { PauseIcon, PlayIcon } from "@/lib/icons";
 import { EASE, Reveal, Stagger, StaggerItem } from "./Motion";
 import { Photo } from "./Photo";
 
 const { images, caption, video, playLabel, pauseLabel } = HOME.about;
 const [left, center, right] = images;
-
-const PauseIcon = () => (
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-    <rect x="6" y="5" width="4" height="14" rx="1.2" />
-    <rect x="14" y="5" width="4" height="14" rx="1.2" />
-  </svg>
-);
-const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-    <path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z" />
-  </svg>
-);
 
 /* About media showcase */
 export function AboutShowcase() {
@@ -77,7 +66,7 @@ export function AboutShowcase() {
             aria-label={playing ? pauseLabel : playLabel}
             className={`absolute left-1/2 top-[38%] z-10 grid size-[48px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white backdrop-blur transition duration-300 hover:scale-110 hover:bg-[#ff7a00] lg:top-[46%] lg:size-[60px] ${playing ? "opacity-0 group-hover/video:opacity-100 focus-visible:opacity-100" : "opacity-100"}`}
           >
-            {playing ? <PauseIcon /> : <PlayIcon />}
+            {playing ? <PauseIcon size={22} /> : <PlayIcon size={20} className="translate-x-0.5" />}
           </button>
         </div>
       </StaggerItem>

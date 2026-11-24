@@ -44,7 +44,7 @@ export function HomeHero() {
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#1c5a66]/35 [animation-duration:2.4s]" />
               <a href={hero.cta.href} className="group relative inline-flex h-[60px] items-center gap-3 rounded-full bg-[#1c5a66] px-8 text-[18px] font-medium text-white shadow-[0_16px_28px_-14px_rgba(28,90,102,0.9)] transition duration-300 hover:-translate-y-1 hover:bg-[#164a54]">
                 {hero.cta.label}
-                <ArrowRightCircleIcon size={26} className="text-white [&>circle]:fill-white [&>path]:stroke-[#1c5a66] transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRightCircleIcon size={26} className="text-white transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </span>
           </Reveal>

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FOOTER } from "@/data/data";
+import { ArrowUpIcon } from "@/lib/icons";
 
 const CIRCUMFERENCE = 2 * Math.PI * 22;
 
@@ -54,9 +55,7 @@ export function BackToTop() {
               strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
             />
           </svg>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5">
-            <path d="M12 19V5M6 11l6-6 6 6" />
-          </svg>
+          <ArrowUpIcon size={24} strokeWidth={2.6} className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5" />
         </motion.button>
       )}
     </AnimatePresence>

@@ -2,6 +2,7 @@
 
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { PawIcon } from "@/lib/icons";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -185,21 +186,15 @@ export function FloatingPaws({ className }: { className?: string }) {
   return (
     <div className={`pointer-events-none overflow-hidden ${className ?? ""}`} aria-hidden="true">
       {PAWS.map((paw, i) => (
-        <motion.svg
+        <motion.span
           key={i}
-          viewBox="0 0 24 24"
           className="absolute block opacity-0"
           style={{ left: `${paw.left}%`, width: paw.size, height: paw.size, color: paw.color }}
           animate={{ top: ["108%", "-8%"], x: [0, paw.drift, -paw.drift, 0], rotate: [paw.rotate, paw.rotate + 40, paw.rotate - 20, paw.rotate], opacity: [0, 0.28, 0.28, 0] }}
           transition={{ duration: paw.duration, delay: paw.delay, repeat: Infinity, ease: "linear" }}
-          fill="currentColor"
         >
-          <ellipse cx="12" cy="16.2" rx="4.6" ry="3.8" />
-          <ellipse cx="5.2" cy="11.4" rx="2.1" ry="2.8" transform="rotate(-18 5.2 11.4)" />
-          <ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.9" transform="rotate(-8 9.4 6.4)" />
-          <ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.9" transform="rotate(8 14.6 6.4)" />
-          <ellipse cx="18.8" cy="11.4" rx="2.1" ry="2.8" transform="rotate(18 18.8 11.4)" />
-        </motion.svg>
+          <PawIcon size={paw.size} />
+        </motion.span>
       ))}
     </div>
   );
@@ -379,21 +374,15 @@ export function PawTrail({ className, count = 8 }: { className?: string; count?:
   return (
     <div className={`pointer-events-none relative h-10 ${className ?? ""}`} aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
-        <motion.svg
+        <motion.span
           key={i}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className="absolute size-5 rotate-[82deg] text-[#ff7a00] sm:size-6"
+          className="absolute block size-5 rotate-[82deg] text-[#ff7a00] sm:size-6"
           style={{ left: `${(i / count) * 100}%`, bottom: i % 2 ? 2 : 14 }}
           animate={{ opacity: [0, 0.5, 0.5, 0], scale: [0.5, 1, 1, 1] }}
           transition={{ duration: 4.4, repeat: Infinity, delay: i * 0.42, times: [0, 0.12, 0.7, 1] }}
         >
-          <ellipse cx="12" cy="16.2" rx="4.6" ry="3.8" />
-          <ellipse cx="5.2" cy="11.4" rx="2.1" ry="2.8" transform="rotate(-18 5.2 11.4)" />
-          <ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.9" transform="rotate(-8 9.4 6.4)" />
-          <ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.9" transform="rotate(8 14.6 6.4)" />
-          <ellipse cx="18.8" cy="11.4" rx="2.1" ry="2.8" transform="rotate(18 18.8 11.4)" />
-        </motion.svg>
+          <PawIcon className="size-full" />
+        </motion.span>
       ))}
     </div>
   );
@@ -420,19 +409,13 @@ export function PawRunner({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   if (reduce) return null;
   return (
-    <motion.svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <motion.span
       aria-hidden="true"
       className={`pointer-events-none absolute top-1/2 z-10 hidden size-14 -translate-y-1/2 rotate-[82deg] text-[#ff7a00] drop-shadow-[0_6px_8px_rgba(255,122,0,0.45)] lg:block ${className ?? ""}`}
       animate={{ left: ["1%", "96%"], scale: [0.7, 1.25, 0.7], opacity: [0, 1, 1, 0] }}
       transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.8 }}
     >
-      <ellipse cx="12" cy="16.2" rx="4.6" ry="3.8" />
-      <ellipse cx="5.2" cy="11.4" rx="2.1" ry="2.8" transform="rotate(-18 5.2 11.4)" />
-      <ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.9" transform="rotate(-8 9.4 6.4)" />
-      <ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.9" transform="rotate(8 14.6 6.4)" />
-      <ellipse cx="18.8" cy="11.4" rx="2.1" ry="2.8" transform="rotate(18 18.8 11.4)" />
-    </motion.svg>
+      <PawIcon className="size-full" />
+    </motion.span>
   );
 }

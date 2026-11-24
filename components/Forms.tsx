@@ -70,7 +70,7 @@ export function BookingForm() {
           <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[#ff7a00]/35 [animation-duration:2.4s]" />
         <button type="submit" className="group relative inline-flex h-[58px] items-center gap-3 rounded-full bg-[#ff7a00] px-9 text-[19px] font-semibold text-white shadow-[0_16px_28px_-12px_rgba(255,122,0,0.9)] transition duration-300 hover:-translate-y-1 hover:bg-[#e86d00]">
           {form.submit}
-          <ArrowRightCircleIcon size={30} className="text-white [&>circle]:fill-white [&>path]:stroke-[#ff7a00] transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRightCircleIcon size={30} className="text-white transition-transform duration-300 group-hover:translate-x-1" />
         </button>
         </span>
         {sent && (
