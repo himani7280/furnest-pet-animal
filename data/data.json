@@ -1,0 +1,385 @@
+{
+  "FurNest": {
+    "fonts": {
+      "googleFontsHref": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap",
+      "preconnectHref": "https://fonts.googleapis.com",
+      "preconnectStaticHref": "https://fonts.gstatic.com",
+      "links": [
+        { "rel": "preconnect", "href": "https://fonts.googleapis.com" },
+        { "rel": "preconnect", "href": "https://fonts.gstatic.com", "crossOrigin": "anonymous" },
+        { "rel": "stylesheet", "href": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" }
+      ],
+      "fontVars": {
+        "--font-body": "\"Nunito Sans\", system-ui, sans-serif",
+        "--font-heading": "\"Outfit\", system-ui, sans-serif",
+        "--font-hero": "\"Poppins\", system-ui, sans-serif"
+      },
+      "hero": {
+        "family": "Poppins",
+        "fallback": "system-ui, sans-serif",
+        "className": "font-['Poppins',system-ui,sans-serif]"
+      },
+      "heading": {
+        "family": "Outfit",
+        "fallback": "system-ui, sans-serif",
+        "className": "font-['Outfit',system-ui,sans-serif]"
+      },
+      "body": {
+        "family": "Nunito Sans",
+        "fallback": "system-ui, sans-serif",
+        "className": "font-['Nunito_Sans',system-ui,sans-serif]"
+      },
+      "googleFonts": [
+        {
+          "family": "Nunito Sans",
+          "spec": "wght@400;600;700",
+          "weights": ["400", "600", "700"]
+        },
+        {
+          "family": "Outfit",
+          "spec": "wght@300;400;500;600;700",
+          "weights": ["300", "400", "500", "600", "700"]
+        },
+        {
+          "family": "Poppins",
+          "spec": "wght@500;600;700",
+          "weights": ["500", "600", "700"]
+        }
+      ]
+    },
+
+    "templateComponents": {
+      "template-1": {
+        "shared": {
+          "Header": "FurNestHeader1",
+          "Footer": "FurNestFooter1"
+        },
+        "pages": {
+          "home": {
+            "components": [
+              { "key": "Home",         "component": "FurNestHome1" },
+              { "key": "About",        "component": "FurNestAbout1" },
+              { "key": "Services",     "component": "FurNestServices1" },
+              { "key": "WhyChooseUs",  "component": "FurNestWhyChooseUs1" },
+              { "key": "HowItWorks",   "component": "FurNestHowItWorks1" },
+              { "key": "Gallery",      "component": "FurNestGallery1" },
+              { "key": "Testimonials", "component": "FurNestTestimonials1" },
+              { "key": "Contact",      "component": "FurNestContact1" }
+            ]
+          }
+        }
+      }
+    },
+
+    "sections": {
+      "SiteChrome": {
+        "variants": {
+          "FurNestHeader1": {
+            "site": {
+              "titleDefault": "FurNest | A Loving Home for Every Pet",
+              "titleTemplate": "%s | FurNest",
+              "description": "FurNest offers compassionate veterinary care, grooming, dental care, surgery and diagnostics to keep your pets healthy, happy and active.",
+              "copyrightPrefix": "Copyright © 2026 FurNest.",
+              "copyrightSuffix": "All Rights Reserved. | Powered by",
+              "poweredBy": "Lestow",
+              "htmlLang": "en"
+            },
+            "brand": {
+              "name": "FurNest",
+              "tagline": "A trusted pet care and adoption platform dedicated to the well-being, care and happiness of your furry friends.",
+              "footerName": "FurNest",
+              "phone": "+1 00000 00000",
+              "email": "info@xyz.com",
+              "address": "742 Evergreen Ave, Suite 210, Austin, TX 78701, USA"
+            },
+            "navLinks": [
+              { "label": "Home",          "href": "#home" },
+              { "label": "About Us",      "href": "#about" },
+              { "label": "Our Services",  "href": "#services" },
+              { "label": "Why Choose Us", "href": "#why" },
+              { "label": "Gallery",       "href": "#gallery" },
+              { "label": "Testimonials",  "href": "#testimonials" }
+            ],
+            "navbar": {
+              "homeHref": "#home",
+              "homeAriaLabel": "FurNest home",
+              "mainNavAriaLabel": "Main",
+              "mobileNavAriaLabel": "Mobile",
+              "openMenuLabel": "Open menu",
+              "closeMenuLabel": "Close menu",
+              "cta": {
+                "label": "Contact Us",
+                "href": "#contact"
+              }
+            },
+            "cta": {
+              "label": "Contact Us",
+              "href": "#contact"
+            }
+          },
+          "FurNestFooter1": {
+            "blurb": "A trusted pet care and adoption platform dedicated to the well-being, care and happiness of your furry friends.",
+            "navAriaLabel": "Footer",
+            "petsImage": "contactPets",
+            "petsAlt": "Golden retriever and tabby cat",
+            "scrollTopHref": "#home",
+            "scrollTopLabel": "Back to top",
+            "copyright": "Copyright © 2026 FurNest. All Rights Reserved. | Powered by Lestow",
+            "links": [
+              { "label": "Home",         "href": "#home" },
+              { "label": "About Us",     "href": "#about" },
+              { "label": "Our Services", "href": "#services" },
+              { "label": "How It Works", "href": "#how" },
+              { "label": "Gallery",      "href": "#gallery" },
+              { "label": "Testimonials", "href": "#testimonials" },
+              { "label": "Contact Us",   "href": "#contact" }
+            ],
+            "socials": [
+              { "key": "facebook",  "label": "Facebook",  "href": "https://www.facebook.com" },
+              { "key": "instagram", "label": "Instagram", "href": "https://www.instagram.com" },
+              { "key": "youtube",   "label": "YouTube",   "href": "https://www.youtube.com" },
+              { "key": "linkedin",  "label": "LinkedIn",  "href": "https://www.linkedin.com" }
+            ]
+          }
+        }
+      },
+
+      "Media": {
+        "variants": {
+          "FurNestImages1": {
+            "images": {
+              "logo":         "/images/logo.png",
+              "logoFooter":   "/images/logo-footer.png",
+              "heroPets":     "/images/hero-pets.webp",
+              "aboutCat":     "/images/about-cat.webp",
+              "aboutCenter":  "/images/about-center.webp",
+              "aboutBeagle":  "/images/about-beagle.webp",
+              "service1":     "/images/service-1.webp",
+              "service2":     "/images/service-2.webp",
+              "service3":     "/images/service-3.webp",
+              "service4":     "/images/service-4.webp",
+              "service5":     "/images/service-5.webp",
+              "whyDog":       "/images/why-dog.webp",
+              "gallery1":     "/images/gallery-1.webp",
+              "gallery2":     "/images/gallery-2.webp",
+              "gallery3":     "/images/gallery-3.webp",
+              "gallery4":     "/images/gallery-4.webp",
+              "gallery5":     "/images/gallery-5.webp",
+              "gallery6":     "/images/gallery-6.webp",
+              "gallery7":     "/images/gallery-7.webp",
+              "gallery8":     "/images/gallery-8.webp",
+              "gallery9":     "/images/gallery-9.webp",
+              "gallery10":    "/images/gallery-10.webp",
+              "gallery11":    "/images/gallery-11.webp",
+              "avatar1":      "/images/avatar-1.webp",
+              "avatar2":      "/images/avatar-2.webp",
+              "avatar3":      "/images/avatar-3.webp",
+              "contactPets":  "/images/contact-pets.webp",
+              "contactSwing": "/images/contact-swing.webp"
+            },
+            "videos": {
+              "aboutPets": "/videos/about-pets.mp4"
+            }
+          }
+        }
+      },
+
+      "Home": {
+        "variants": {
+          "FurNestHome1": {
+            "metadata": {
+              "title": "FurNest | A Loving Home for Every Pet",
+              "description": "FurNest offers compassionate veterinary care, grooming, dental care, surgery and diagnostics to keep your pets healthy, happy and active."
+            },
+            "hero": {
+              "eyebrow": "Pet's Well-Being",
+              "titleLine1": "Together, We Build A",
+              "titlePlain": "Kinder World",
+              "titleAccent": "For Pets",
+              "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.",
+              "cta": { "label": "Book Schedule", "href": "#contact" },
+              "image": "heroPets",
+              "imageAlt": "Smiling man feeding a golden retriever"
+            },
+            "about": {
+              "eyebrow": "About Us",
+              "titleLine1": "A Passionate Team",
+              "titlePlain": "for Happier,",
+              "titleAccent": "Healthier Pets",
+              "text": "At FurNest, we are a team of pet lovers dedicated to providing compassionate care, professional services and a safe, nurturing space for your furry family members.",
+              "caption": "Caring for pets like family, with love, trust and expert care.",
+              "video": "aboutPets",
+              "playLabel": "Play video",
+              "pauseLabel": "Pause video",
+              "images": [
+                { "image": "aboutCat",    "alt": "Tabby cat resting" },
+                { "image": "aboutCenter", "alt": "Woman hugging a golden retriever" },
+                { "image": "aboutBeagle", "alt": "Happy beagle outdoors" }
+              ]
+            },
+            "services": {
+              "eyebrow": "Our Services",
+              "titlePlain": "Complete Care for Your",
+              "titleAccent": "Furry Friends",
+              "text": "A wide range of veterinary and wellness services to keep your pets healthy, happy and active.",
+              "items": [
+                { "icon": "syringe",  "title": "Vaccinations", "text": "Essential vaccines to protect pets from common and preventable diseases.", "image": "service1" },
+                { "icon": "paw",      "title": "Diagnostics",  "text": "Advanced laboratory testing, imaging, and screenings for accurate diagnoses.", "image": "service2" },
+                { "icon": "tooth",    "title": "Dental Care",  "text": "Professional dental cleanings and oral health treatments for healthy teeth and gums.", "image": "service3" },
+                { "icon": "cross",    "title": "Surgery",      "text": "Safe and effective surgical procedures performed by experienced veterinary professionals.", "image": "service4" },
+                { "icon": "scissors", "title": "Pet Grooming", "text": "Nutritional guidance and diet recommendations tailored to your pet's needs.", "image": "service5" }
+              ]
+            },
+            "why": {
+              "eyebrow": "Why Choose Us",
+              "titleLine1": "Dedicated Care, Trusted by",
+              "titleAccent": "Pet Parents",
+              "text": "We go beyond routine care to provide personalized, compassionate and high-quality veterinary services for your beloved pets.",
+              "image": "whyDog",
+              "imageAlt": "Golden retriever and tabby cat on a soft blanket",
+              "stats": [
+                { "icon": "paw",      "value": 250, "suffix": "+", "label": "Pets Treated" },
+                { "icon": "calendar", "value": 8,   "suffix": "+", "label": "Years Experience" },
+                { "icon": "users",    "value": 120, "suffix": "+", "label": "Happy Pet Parents" }
+              ],
+              "features": [
+                { "icon": "stethoscope", "tone": "mint",  "title": "Experienced Veterinarians", "text": "A skilled and caring team for your pet's complete health." },
+                { "icon": "heartPaw",    "tone": "peach", "title": "Personalized Pet Care",       "text": "Tailored treatment and wellness plans for every pet." },
+                { "icon": "shield",      "tone": "peach", "title": "Safe & Hygienic Facilities",  "text": "Clean, modern and pet-friendly environment." },
+                { "icon": "users",       "tone": "mint",  "title": "Compassionate Approach",      "text": "We treat every pet with love, patience and respect." }
+              ]
+            },
+            "how": {
+              "title": "How It",
+              "titleAccent": "Works",
+              "text": "Simple steps to give your pet the care they deserve.",
+              "steps": [
+                { "icon": "calendar", "title": "1. Book Appointment",    "text": "Choose a service and schedule a convenient time." },
+                { "icon": "doctor",   "title": "2. Meet Our Experts",    "text": "Get personalized care from our experienced team." },
+                { "icon": "pawPlus",  "title": "3. Happy & Healthy Pet", "text": "A healthier, happier and more active companion!" }
+              ]
+            },
+            "gallery": {
+              "title": "Our Pet",
+              "titleAccent": "Gallery",
+              "text": "A glimpse of our happy pets and the care we provide.",
+              "lightbox": {
+                "viewPrefix": "View image",
+                "closeLabel": "Close",
+                "prevLabel": "Previous image",
+                "nextLabel": "Next image"
+              },
+              "items": [
+                { "image": "gallery1",  "alt": "Golden retriever puppy with a tennis ball" },
+                { "image": "gallery2",  "alt": "Kitten playing with a feather toy" },
+                { "image": "gallery3",  "alt": "Beagle running through a meadow" },
+                { "image": "gallery4",  "alt": "White rabbit in the grass" },
+                { "image": "gallery5",  "alt": "Blue and gold macaw on a branch" },
+                { "image": "gallery6",  "alt": "Shih tzu being groomed" },
+                { "image": "gallery7",  "alt": "Vet checking a golden retriever" },
+                { "image": "gallery8",  "alt": "Cat being examined by a vet" },
+                { "image": "gallery9",  "alt": "Terrier splashing through water" },
+                { "image": "gallery10", "alt": "Veterinarian smiling with a dog" },
+                { "image": "gallery11", "alt": "Dog and cat sleeping together" }
+              ]
+            },
+            "testimonials": {
+              "title": "Client",
+              "titleAccent": "Testimonials",
+              "text": "Hear from our happy pet parents about their experience with our care and services.",
+              "controls": {
+                "prevLabel": "Previous testimonial",
+                "nextLabel": "Next testimonial",
+                "selectPrefix": "Show testimonial from",
+                "ratingSuffix": "out of 5 stars"
+              },
+              "items": [
+                {
+                  "quote": "FurNest treated our cat like family. The vets were gentle, explained every step and Milo came home purring. We could not ask for better care.",
+                  "name": "SARAH MITCHELL",
+                  "role": "Pet Parent",
+                  "avatar": "avatar1",
+                  "rating": 5
+                },
+                {
+                  "quote": "The team is incredibly caring and professional. My dog received excellent care and attention, and I could clearly see how happy and comfortable he was. I highly recommend their services!",
+                  "name": "JAMES CARTER",
+                  "role": "Pet Parent",
+                  "avatar": "avatar2",
+                  "rating": 4.5
+                },
+                {
+                  "quote": "From grooming to vaccinations, everything is smooth and stress free. The staff genuinely loves animals and it shows in the way they treat our Bella.",
+                  "name": "EMILY RODRIGUEZ",
+                  "role": "Pet Parent",
+                  "avatar": "avatar3",
+                  "rating": 5
+                }
+              ]
+            },
+            "contact": {
+              "title": "Contact",
+              "titleAccent": "Us",
+              "text": "Have questions or need to book a service? Feel free to reach out to us.",
+              "image": "contactPets",
+              "swing": "contactSwing",
+              "cards": [
+                { "icon": "pin",   "title": "Our Location", "value": "742 Evergreen Ave, Suite 210, Austin, TX 78701, USA" },
+                { "icon": "mail",  "title": "Email Us",     "value": "info@xyz.com" },
+                { "icon": "phone", "title": "Call Us",      "value": "+1 00000 00000" }
+              ],
+              "form": {
+                "petTypes": ["Cat", "Dog", "Bird", "Rabbit", "Other"],
+                "serviceTypes": ["Day Care", "Vaccinations", "Diagnostics", "Dental Care", "Surgery", "Pet Grooming"],
+                "submit": "Book Appointment",
+                "success": "Thank you! We will confirm your appointment shortly.",
+                "fields": {
+                  "namePlaceholder": "Name",
+                  "emailPlaceholder": "Email",
+                  "phonePlaceholder": "Phone",
+                  "locationPlaceholder": "Location",
+                  "petLabel": "Pet type",
+                  "serviceLabel": "Service",
+                  "whenLabel": "Select date and time",
+                  "messagePlaceholder": "Describe your pet, are there any special needs?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "layout": {
+      "maxWidth": "1440px",
+      "container": "mx-auto w-full max-w-[1440px] px-[clamp(0.875rem,2.2vw,2rem)]",
+      "section": "py-[clamp(2rem,4vw,4rem)]",
+      "sectionGap": "mt-[clamp(1.75rem,3vw,2.75rem)]",
+      "htmlLang": "en",
+      "htmlClass": "h-full max-w-full scroll-smooth scroll-pt-[84px] overflow-x-clip antialiased",
+      "bodyClass": "flex min-h-full flex-col overflow-x-hidden bg-white font-['Nunito_Sans',system-ui,sans-serif] text-[15px] leading-[1.7] text-[#1c2b2a] [text-rendering:optimizeLegibility] selection:bg-[#0b5a3a] selection:text-white [&_:focus-visible]:rounded-md [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#ff7a00]"
+    },
+
+    "typography": {
+      "heroEyebrow": "flex items-center gap-2.5 text-[15px] font-semibold text-[#1f5f6b] sm:text-[16px]",
+      "heroTitle": "font-['Poppins',system-ui,sans-serif] text-[clamp(1.5rem,5.2vw,3.375rem)] font-semibold leading-[1.14] tracking-[-0.015em] text-[#2b2b2b]",
+      "heroTitleAccent": "text-[#1f5f6b]",
+      "h2": "text-[2rem] leading-[1.1] sm:text-[2.65rem] sm:leading-[1.1] xl:text-[52px] xl:leading-[1.1]",
+      "p": "text-[15px] leading-[1.55] sm:text-[16px] xl:text-[18px] xl:leading-[1.55]",
+      "accentColor": "text-[#ff7a00]",
+      "textColor": "text-[#1c2b2a]",
+      "mutedColor": "text-[#455650]"
+    },
+
+    "brand": {
+      "primaryColor": "bg-[#0b5a3a]",
+      "primaryDark": "bg-[#01503d]",
+      "primaryLight": "bg-[#eef6f0]",
+      "accentColor": "bg-[#f5820d]",
+      "accentHover": "hover:bg-[#d96800]",
+      "textDark": "text-[#1c2b2a]",
+      "textMuted": "text-[#455650]",
+      "borderColor": "border-[#d6dedb]"
+    }
+  }
+}
