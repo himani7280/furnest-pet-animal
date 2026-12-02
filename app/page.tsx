@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { AboutShowcase } from "@/components/AboutShowcase";
 import { FeatureCard, ServiceRow, StepPill } from "@/components/Cards";
-import { Footer } from "@/components/Footer";
 import { BookingForm } from "@/components/Forms";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { HomeHero } from "@/components/HomeHero";
 import { Bounce, Counter, DrawLine, Float, ImageReveal, Reveal, PawRunner, PopIn, ScrollProgress, ScrollTilt, Stagger, StaggerItem, Swing, TiltCard } from "@/components/Motion";
-import { Navbar } from "@/components/Navbar";
 import { Photo } from "@/components/Photo";
 import { BODY_SIZE, SectionHeading, TITLE_SIZE } from "@/components/SectionHeading";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
@@ -22,7 +20,6 @@ export default function Home() {
   return (
     <>
       <ScrollProgress />
-      <Navbar />
       <main className="flex-1">
         <HomeHero />
 
@@ -271,7 +268,6 @@ export default function Home() {
         </div>
       </section>
       </main>
-      <Footer />
     </>
   );
 }
