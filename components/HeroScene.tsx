@@ -22,7 +22,7 @@ export function HeroScene({ src, alt }: HeroSceneProps) {
           </ZoomIn>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 1.6, ease: EASE }} style={{ z: 80 }} className="absolute right-4 -top-6 sm:right-6 sm:-top-8">
+        <motion.div initial={{ opacity: 0, scale: 0.4, z: 80 }} animate={{ opacity: 1, scale: 1, z: 80 }} transition={{ duration: 0.9, delay: 1.6, ease: EASE }} className="absolute right-4 -top-6 sm:right-6 sm:-top-8">
           <Float amount={8} duration={4.5}>
             <Spin3D duration={6}>
               <span className="grid size-[58px] place-items-center rounded-full bg-white text-[#ff7a00] shadow-[0_18px_30px_-12px_rgba(11,60,50,0.55)] ring-4 ring-[#ff7a00]/25 transition duration-300 hover:scale-110 hover:bg-[#ff7a00] hover:text-white sm:size-[72px]">

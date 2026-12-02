@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PawIcon } from "@/lib/icons";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -57,9 +57,9 @@ export function Stagger({ children, className, id }: { children: ReactNode; clas
   );
 }
 
-export function StaggerItem({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
+export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div className={className} style={style} variants={staggerChild}>
+    <motion.div className={className} variants={staggerChild}>
       {children}
     </motion.div>
   );
@@ -169,14 +169,14 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
 }
 
 const PAWS = [
-  { left: 6, size: 42, duration: 16, delay: 0, drift: 36, rotate: -20, color: "#ff7a00" },
-  { left: 19, size: 32, duration: 20, delay: 4, drift: -28, rotate: 15, color: "#0b5a3a" },
-  { left: 33, size: 48, duration: 18, delay: 8, drift: 44, rotate: -10, color: "#ff7a00" },
-  { left: 47, size: 36, duration: 22, delay: 2, drift: -40, rotate: 25, color: "#0b5a3a" },
-  { left: 60, size: 44, duration: 17, delay: 10, drift: 34, rotate: -25, color: "#ff7a00" },
-  { left: 73, size: 32, duration: 21, delay: 5, drift: -32, rotate: 12, color: "#0b5a3a" },
-  { left: 85, size: 42, duration: 19, delay: 12, drift: 40, rotate: -15, color: "#ff7a00" },
-  { left: 94, size: 34, duration: 23, delay: 3, drift: -36, rotate: 20, color: "#0b5a3a" },
+  { posClass: "left-[6%] size-[42px] text-[#ff7a00]", size: 42, duration: 16, delay: 0, drift: 36, rotate: -20 },
+  { posClass: "left-[19%] size-[32px] text-[#0b5a3a]", size: 32, duration: 20, delay: 4, drift: -28, rotate: 15 },
+  { posClass: "left-[33%] size-[48px] text-[#ff7a00]", size: 48, duration: 18, delay: 8, drift: 44, rotate: -10 },
+  { posClass: "left-[47%] size-[36px] text-[#0b5a3a]", size: 36, duration: 22, delay: 2, drift: -40, rotate: 25 },
+  { posClass: "left-[60%] size-[44px] text-[#ff7a00]", size: 44, duration: 17, delay: 10, drift: 34, rotate: -25 },
+  { posClass: "left-[73%] size-[32px] text-[#0b5a3a]", size: 32, duration: 21, delay: 5, drift: -32, rotate: 12 },
+  { posClass: "left-[85%] size-[42px] text-[#ff7a00]", size: 42, duration: 19, delay: 12, drift: 40, rotate: -15 },
+  { posClass: "left-[94%] size-[34px] text-[#0b5a3a]", size: 34, duration: 23, delay: 3, drift: -36, rotate: 20 },
 ] as const;
 
 /* Floating paws */
@@ -188,8 +188,7 @@ export function FloatingPaws({ className }: { className?: string }) {
       {PAWS.map((paw, i) => (
         <motion.span
           key={i}
-          className="absolute block opacity-0"
-          style={{ left: `${paw.left}%`, width: paw.size, height: paw.size, color: paw.color }}
+          className={`absolute block opacity-0 ${paw.posClass}`}
           animate={{ top: ["108%", "-8%"], x: [0, paw.drift, -paw.drift, 0], rotate: [paw.rotate, paw.rotate + 40, paw.rotate - 20, paw.rotate], opacity: [0, 0.28, 0.28, 0] }}
           transition={{ duration: paw.duration, delay: paw.delay, repeat: Infinity, ease: "linear" }}
         >
@@ -367,17 +366,28 @@ export function FlipWords({ text, className, delay = 0 }: { text: string; classN
   );
 }
 
+const TRAIL_STEPS = [
+  "left-[0%] bottom-[14px]",
+  "left-[12.5%] bottom-[2px]",
+  "left-[25%] bottom-[14px]",
+  "left-[37.5%] bottom-[2px]",
+  "left-[50%] bottom-[14px]",
+  "left-[62.5%] bottom-[2px]",
+  "left-[75%] bottom-[14px]",
+  "left-[87.5%] bottom-[2px]",
+] as const;
+
 /* Walking paw trail */
 export function PawTrail({ className, count = 8 }: { className?: string; count?: number }) {
   const reduce = useReducedMotion();
   if (reduce) return null;
+  const steps = TRAIL_STEPS.slice(0, count);
   return (
     <div className={`pointer-events-none relative h-10 ${className ?? ""}`} aria-hidden="true">
-      {Array.from({ length: count }, (_, i) => (
+      {steps.map((posClass, i) => (
         <motion.span
           key={i}
-          className="absolute block size-5 rotate-[82deg] text-[#ff7a00] sm:size-6"
-          style={{ left: `${(i / count) * 100}%`, bottom: i % 2 ? 2 : 14 }}
+          className={`absolute block size-5 rotate-[82deg] text-[#ff7a00] sm:size-6 ${posClass}`}
           animate={{ opacity: [0, 0.5, 0.5, 0], scale: [0.5, 1, 1, 1] }}
           transition={{ duration: 4.4, repeat: Infinity, delay: i * 0.42, times: [0, 0.12, 0.7, 1] }}
         >

@@ -29,7 +29,7 @@ export function AboutShowcase() {
   return (
     <Stagger className="grid items-center gap-5 [perspective:1400px] sm:grid-cols-3 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-8">
       <StaggerItem className="max-sm:hidden">
-        <motion.div style={{ rotateY: 16, transformPerspective: 1100 }} whileHover={{ y: -8, rotateY: 0 }} transition={{ duration: 0.4, ease: EASE }} className="group relative aspect-[323/336] overflow-hidden rounded-[26px] shadow-[0_24px_40px_-24px_rgba(11,60,50,0.55)]">
+        <motion.div initial={false} animate={{ rotateY: 16, transformPerspective: 1100 }} whileHover={{ y: -8, rotateY: 0 }} transition={{ duration: 0.4, ease: EASE }} className="group relative aspect-[323/336] overflow-hidden rounded-[26px] shadow-[0_24px_40px_-24px_rgba(11,60,50,0.55)]">
           <Photo src={IMG[left.image]} alt={left.alt} sizes="(min-width: 1024px) 26vw, 33vw" className="group-hover:scale-110" />
         </motion.div>
       </StaggerItem>
@@ -72,7 +72,7 @@ export function AboutShowcase() {
       </StaggerItem>
 
       <StaggerItem className="max-sm:hidden">
-        <motion.div style={{ rotateY: -16, transformPerspective: 1100 }} whileHover={{ y: -8, rotateY: 0 }} transition={{ duration: 0.4, ease: EASE }} className="group relative aspect-[322/336] overflow-hidden rounded-[26px] shadow-[0_24px_40px_-24px_rgba(11,60,50,0.55)]">
+        <motion.div initial={false} animate={{ rotateY: -16, transformPerspective: 1100 }} whileHover={{ y: -8, rotateY: 0 }} transition={{ duration: 0.4, ease: EASE }} className="group relative aspect-[322/336] overflow-hidden rounded-[26px] shadow-[0_24px_40px_-24px_rgba(11,60,50,0.55)]">
           <Photo src={IMG[right.image]} alt={right.alt} sizes="(min-width: 1024px) 26vw, 33vw" className="group-hover:scale-110" />
         </motion.div>
       </StaggerItem>

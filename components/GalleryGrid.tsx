@@ -81,10 +81,9 @@ export function GalleryGrid() {
           </button>
           <motion.img
             key={current.image}
-            initial={{ opacity: 0, scale: 0.85, rotateY: 25 }}
-            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            initial={{ opacity: 0, scale: 0.85, rotateY: 25, transformPerspective: 1200 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0, transformPerspective: 1200 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformPerspective: 1200 }}
             src={IMG[current.image]}
             alt={current.alt}
             onClick={(e) => e.stopPropagation()}

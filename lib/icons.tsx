@@ -71,7 +71,7 @@ export const CatIcon = wrap(Cat);
 
 export function PawPlusIcon({ size = 20, strokeWidth = 1.7, className }: IconProps) {
   return (
-    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true">
+    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} aria-hidden="true">
       <PawPrint size={size} strokeWidth={strokeWidth} />
       <Plus size={Math.round(size * 0.36)} strokeWidth={2.8} className="absolute translate-y-[22%]" />
     </span>
@@ -80,7 +80,7 @@ export function PawPlusIcon({ size = 20, strokeWidth = 1.7, className }: IconPro
 
 export function HeartPawIcon({ size = 20, strokeWidth = 1.75, className }: IconProps) {
   return (
-    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true">
+    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} aria-hidden="true">
       <Heart size={size} strokeWidth={strokeWidth} />
       <FaPaw size={Math.round(size * 0.36)} className="absolute translate-y-[4%]" />
     </span>
@@ -133,10 +133,14 @@ export const YoutubeIcon = wrapSolid(FaYoutube);
 export const UsersFilledIcon = wrapSolid(FaUsers);
 export const CalendarFilledIcon = wrapSolid(FaCalendarDays);
 
+const STEP_SIZE_CLASS: Record<number, string> = {
+  82: "size-[82px]",
+};
+
 /* Step icons */
 export function StepCalendarIcon({ size = 82, className }: IconProps) {
   return (
-    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true">
+    <span className={`relative inline-flex items-center justify-center ${STEP_SIZE_CLASS[size] ?? "size-[82px]"} ${className ?? ""}`} aria-hidden="true">
       <CalendarDays size={Math.round(size * 0.56)} strokeWidth={1.8} className="text-white" />
       <span className="absolute bottom-[14%] right-[13%] grid place-items-center rounded-full bg-[#ff7b00] p-1 text-white ring-2 ring-white">
         <Clock size={Math.round(size * 0.22)} strokeWidth={2.4} />
@@ -147,7 +151,7 @@ export function StepCalendarIcon({ size = 82, className }: IconProps) {
 
 export function StepDoctorIcon({ size = 82, className }: IconProps) {
   return (
-    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true">
+    <span className={`relative inline-flex items-center justify-center ${STEP_SIZE_CLASS[size] ?? "size-[82px]"} ${className ?? ""}`} aria-hidden="true">
       <FaUserDoctor size={Math.round(size * 0.5)} className="-translate-x-[6%] text-white" />
       <FaPaw size={Math.round(size * 0.28)} className="absolute bottom-[15%] right-[13%] text-[#ff7b00] drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" />
     </span>
@@ -156,7 +160,7 @@ export function StepDoctorIcon({ size = 82, className }: IconProps) {
 
 export function StepPawPlusIcon({ size = 82, className }: IconProps) {
   return (
-    <span className={`relative inline-flex items-center justify-center ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true">
+    <span className={`relative inline-flex items-center justify-center ${STEP_SIZE_CLASS[size] ?? "size-[82px]"} ${className ?? ""}`} aria-hidden="true">
       <PawPrint size={Math.round(size * 0.58)} strokeWidth={1.8} className="text-white" />
       <Plus size={Math.round(size * 0.25)} strokeWidth={3.4} className="absolute translate-y-[26%] text-[#ff7b00]" />
     </span>

@@ -125,6 +125,7 @@
             "scrollTopHref": "#home",
             "scrollTopLabel": "Back to top",
             "copyright": "Copyright © 2026 FurNest. All Rights Reserved. | Powered by Lestow",
+            "poweredByHref": "https://lestow.com",
             "links": [
               { "label": "Home",         "href": "#home" },
               { "label": "About Us",     "href": "#about" },

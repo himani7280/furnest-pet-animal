@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BRAND, contactHref, FOOTER, IMG, SITE_CONTAINER } from "@/data/data";
+import { BRAND, contactHref, FOOTER, IMG, SITE, SITE_CONTAINER } from "@/data/data";
 import { FacebookIcon, InstagramIcon, LinkedinIcon, NamedIcon, PawIcon, YoutubeIcon } from "@/lib/icons";
 import { BackToTop } from "./BackToTop";
 import { Logo } from "./Logo";
@@ -102,7 +102,15 @@ export function Footer() {
           </Reveal>
 
           <div className="mt-6 border-t border-white/60 pt-4 text-center text-[15px] sm:text-[17px]">
-            {FOOTER.copyright}
+            {SITE.copyrightPrefix} {SITE.copyrightSuffix}{" "}
+            <a
+              href={FOOTER.poweredByHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4 transition-colors hover:text-[#ffb15c]"
+            >
+              {SITE.poweredBy}
+            </a>
           </div>
         </div>
       </div>
