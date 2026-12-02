@@ -40,13 +40,21 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const navHrefs = new Set(NAV_LINKS.map((link) => link.href));
-    const toActive = (id: string) => (navHrefs.has(`#${id}`) ? `#${id}` : NAVBAR.homeHref);
+    const trackedHrefs = new Set([...NAV_LINKS.map((link) => link.href), NAV_CTA.href]);
+    const toActive = (id: string) => {
+      const href = `#${id}`;
+      if (trackedHrefs.has(href)) return href;
+      if (id === "footer") return NAV_CTA.href;
+      return null;
+    };
 
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(toActive(entry.target.id));
+          if (entry.isIntersecting) {
+            const next = toActive(entry.target.id);
+            if (next) setActive(next);
+          }
         }),
       { rootMargin: "-20% 0px -79% 0px" },
     );
@@ -55,8 +63,9 @@ export function Navbar() {
 
     const onHash = () => {
       const hash = window.location.hash;
-      if (hash) setActive(navHrefs.has(hash) ? hash : NAVBAR.homeHref);
+      if (hash && trackedHrefs.has(hash)) setActive(hash);
     };
+    onHash();
     window.addEventListener("hashchange", onHash);
 
     return () => {
@@ -74,6 +83,8 @@ export function Navbar() {
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  const isContactActive = active === NAV_CTA.href;
 
   return (
     <motion.header
@@ -112,7 +123,16 @@ export function Navbar() {
         <div className="relative z-10 flex items-center gap-3">
           <span className="relative hidden sm:inline-flex">
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#ff7a00]/35 [animation-duration:2.4s]" />
-            <a href={NAV_CTA.href} onClick={() => setActive(NAVBAR.homeHref)} className="group relative inline-flex h-[48px] items-center gap-2.5 rounded-full bg-[#e87406] px-7 text-[17px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(232,116,6,0.75)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#d96800]">
+            <a
+              href={NAV_CTA.href}
+              aria-current={isContactActive ? "location" : undefined}
+              onClick={() => setActive(NAV_CTA.href)}
+              className={`group relative inline-flex h-[48px] items-center gap-2.5 rounded-full px-7 text-[17px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 ${
+                isContactActive
+                  ? "bg-[#0b5a3a] ring-2 ring-[#ef7b0e] ring-offset-2 shadow-[0_10px_22px_-8px_rgba(11,90,58,0.8)] hover:bg-[#094a30]"
+                  : "bg-[#e87406] shadow-[0_8px_18px_-8px_rgba(232,116,6,0.75)] hover:bg-[#d96800]"
+              }`}
+            >
               <PhoneFilledIcon size={20} className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-115" />
               {NAV_CTA.label}
             </a>
@@ -177,7 +197,17 @@ export function Navbar() {
 
                 <span className="relative mt-4 block w-full overflow-hidden rounded-full">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-[#ff7a00]/35 [animation-duration:2.4s]" />
-                  <motion.a variants={item} href={NAV_CTA.href} onClick={() => { setActive(NAVBAR.homeHref); setOpen(false); }} className="relative inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#f47b0b] text-[16px] font-semibold text-white shadow-[0_14px_24px_-10px_rgba(244,123,11,0.95)] active:scale-[0.98]">
+                  <motion.a
+                    variants={item}
+                    href={NAV_CTA.href}
+                    aria-current={isContactActive ? "location" : undefined}
+                    onClick={() => { setActive(NAV_CTA.href); setOpen(false); }}
+                    className={`relative inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full text-[16px] font-semibold text-white active:scale-[0.98] ${
+                      isContactActive
+                        ? "bg-[#0b5a3a] ring-2 ring-inset ring-[#ef7b0e] shadow-[0_14px_24px_-10px_rgba(11,90,58,0.9)]"
+                        : "bg-[#f47b0b] shadow-[0_14px_24px_-10px_rgba(244,123,11,0.95)]"
+                    }`}
+                  >
                     <PhoneFilledIcon size={19} />
                     {NAV_CTA.label}
                   </motion.a>

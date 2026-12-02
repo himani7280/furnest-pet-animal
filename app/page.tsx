@@ -141,8 +141,8 @@ export default function Home() {
                 <span className="h-[2px] w-10 rounded-full bg-[#f5921d] sm:w-12" aria-hidden="true" />
               </p>
 
-              <h2 className={`mt-2 font-bold tracking-[-0.015em] text-[#111917] ${HEADING_FONT} ${TITLE_SIZE}`}>
-                <span className="block">{why.titleLine1}</span>
+              <h2 className={`mt-2 text-[clamp(1.2rem,6.2vw,2rem)] font-bold leading-[1.1] tracking-[-0.015em] text-[#111917] sm:text-[2.65rem] sm:leading-[1.1] xl:text-[52px] xl:leading-[1.1] ${HEADING_FONT}`}>
+                <span className="block max-sm:whitespace-nowrap">{why.titleLine1}</span>
                 <span className="relative mt-0.5 inline-block text-[#f5960b]">
                   {why.titleAccent}
                   <svg className="pointer-events-none absolute -bottom-2.5 left-[28%] h-[12px] w-[58%] text-[#167754]" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">

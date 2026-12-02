@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { HOME, IMG } from "@/data/data";
 import { ChevronRightIcon, CloseIcon } from "@/lib/icons";
 import { Photo } from "./Photo";
@@ -21,6 +21,7 @@ const scatter = (i: number) => ({ x: ((i % 4) - 1.5) * -110, y: 150 + (i % 3) * 
 export function GalleryGrid() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const close = useCallback(() => setActive(null), []);
   const step = useCallback((dir: 1 | -1) => setActive((i) => (i === null ? i : (i + dir + items.length) % items.length)), []);
@@ -67,19 +68,48 @@ export function GalleryGrid() {
         ))}
       </div>
 
-      {current && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} role="dialog" aria-modal="true" aria-label={current.alt} onClick={close} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8">
-          <button type="button" onClick={close} aria-label={lightbox.closeLabel} className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30">
+      {current && active !== null && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} role="dialog" aria-modal="true" aria-label={current.alt} onClick={close} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8">
+          <button type="button" onClick={close} aria-label={lightbox.closeLabel} className="absolute right-4 top-4 z-20 grid size-11 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30">
             <CloseIcon />
           </button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label={lightbox.prevLabel} className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 rotate-180 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:left-6">
+          <button type="button" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label={lightbox.prevLabel} className="absolute left-6 top-1/2 z-20 hidden size-11 -translate-y-1/2 rotate-180 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:grid">
             <ChevronRightIcon />
           </button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label={lightbox.nextLabel} className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:right-6">
+          <button type="button" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label={lightbox.nextLabel} className="absolute right-6 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 sm:grid">
             <ChevronRightIcon />
           </button>
-          <motion.img key={current.image} initial={{ opacity: 0, scale: 0.85, rotateY: 25 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} style={{ transformPerspective: 1200 }} src={IMG[current.image]} alt={current.alt} onClick={(e) => e.stopPropagation()} className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl" />
-          <p className="absolute bottom-4 left-0 right-0 text-center text-sm text-white/80">{current.alt}</p>
+          <motion.img
+            key={current.image}
+            initial={{ opacity: 0, scale: 0.85, rotateY: 25 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformPerspective: 1200 }}
+            src={IMG[current.image]}
+            alt={current.alt}
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => { touchStartX.current = e.touches[0]?.clientX ?? null; }}
+            onTouchEnd={(e) => {
+              const startX = touchStartX.current;
+              touchStartX.current = null;
+              if (startX === null) return;
+              const deltaX = (e.changedTouches[0]?.clientX ?? startX) - startX;
+              if (Math.abs(deltaX) >= 40) step(deltaX < 0 ? 1 : -1);
+            }}
+            className="max-h-[68vh] max-w-full rounded-2xl object-contain shadow-2xl sm:max-h-[85vh]"
+          />
+          <p className="mt-3 px-2 text-center text-sm text-white/80 sm:absolute sm:bottom-4 sm:left-0 sm:right-0 sm:mt-0">{current.alt}</p>
+          <div onClick={(e) => e.stopPropagation()} className="z-20 mt-4 flex items-center justify-center gap-6 sm:hidden">
+            <button type="button" onClick={() => step(-1)} aria-label={lightbox.prevLabel} className="grid size-11 rotate-180 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition active:scale-95 active:bg-white/35">
+              <ChevronRightIcon />
+            </button>
+            <span className="min-w-[56px] text-center text-sm font-semibold tabular-nums text-white/90">
+              {active + 1} / {items.length}
+            </span>
+            <button type="button" onClick={() => step(1)} aria-label={lightbox.nextLabel} className="grid size-11 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm transition active:scale-95 active:bg-white/35">
+              <ChevronRightIcon />
+            </button>
+          </div>
         </motion.div>
       )}
     </>

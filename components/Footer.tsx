@@ -86,13 +86,13 @@ export function Footer() {
                 <ContactItem icon="mail" value={BRAND.email} />
               </div>
 
-              <div className="mt-5 flex gap-3.5">
+              <div className="mt-5 flex gap-2.5 sm:gap-3.5">
                 {FOOTER.socials.map(({ key, label, href }, i) => {
                   const Icon = SOCIAL_ICONS[key as keyof typeof SOCIAL_ICONS] ?? FacebookIcon;
                   return (
                     <PopIn key={label} delay={i * 0.12}>
-                      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-[52px] place-items-center rounded-full border-2 border-white text-white transition duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#f5820d] hover:bg-[#f5820d]">
-                        <Icon size={24} />
+                      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-[38px] place-items-center rounded-full border-[1.5px] border-white text-white transition duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#f5820d] hover:bg-[#f5820d] sm:size-[52px] sm:border-2">
+                        <Icon size={24} className="size-[17px] sm:size-[24px]" />
                       </a>
                     </PopIn>
                   );
